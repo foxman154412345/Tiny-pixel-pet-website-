@@ -2,63 +2,257 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tiny Pixel Pet</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #111827;
-      color: #f9fafb;
-      text-align: center;
-    }
-    header { padding: 80px 20px 50px; }
-    h1 { font-size: 48px; margin-bottom: 12px; }
-    .pet { font-size: 90px; margin: 20px; }
-    p { color: #cbd5e1; line-height: 1.7; }
-    .card {
-      max-width: 650px;
-      margin: 20px auto;
-      padding: 30px;
-      background: #1f2937;
-      border-radius: 18px;
-    }
-    a {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 13px 24px;
-      background: #8b5cf6;
-      color: white;
-      text-decoration: none;
-      border-radius: 10px;
-    }
-    footer { padding: 30px; color: #94a3b8; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiny Pixel Pet</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #080812;
+  color: white;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  text-align: center;
+}
+
+/* ANIMATED LIQUID BACKGROUND */
+.background {
+  position: fixed;
+  inset: -20%;
+  z-index: -2;
+  overflow: hidden;
+  background: #080812;
+}
+
+.blob {
+  position: absolute;
+  width: 55vw;
+  height: 55vw;
+  min-width: 350px;
+  min-height: 350px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: .65;
+  mix-blend-mode: screen;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+.blob.one {
+  background: #6425db;
+  top: -10%;
+  left: -10%;
+}
+
+.blob.two {
+  background: #075dbd;
+  top: 25%;
+  right: -15%;
+  animation-delay: -5s;
+  animation-duration: 22s;
+}
+
+.blob.three {
+  background: #bd267f;
+  bottom: -20%;
+  left: 25%;
+  animation-delay: -9s;
+  animation-duration: 25s;
+}
+
+.blob.four {
+  background: #174e9c;
+  top: 55%;
+  left: 5%;
+  animation-delay: -12s;
+  animation-duration: 20s;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  35% {
+    transform: translate(15vw, 10vh) scale(1.2);
+  }
+  70% {
+    transform: translate(-10vw, 20vh) scale(.9);
+  }
+  100% {
+    transform: translate(10vw, -10vh) scale(1.15);
+  }
+}
+
+/* DARK OVERLAY */
+.background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #08081266;
+}
+
+/* CONTENT */
+header {
+  padding: 100px 20px 65px;
+}
+
+.pet {
+  width: 155px;
+  height: 155px;
+  display: grid;
+  place-items: center;
+  margin: auto;
+  font-size: 85px;
+  border: 1px solid #ffffff35;
+  border-radius: 35px;
+  background: #ffffff12;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 70px #a855f755;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+h1 {
+  font-size: clamp(42px, 7vw, 70px);
+  margin: 35px 0 12px;
+  letter-spacing: -2px;
+  background: linear-gradient(100deg, #fff, #c4a6ff, #f0abfc);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+p {
+  color: #d1c9e4;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+header p {
+  max-width: 550px;
+  margin: auto;
+}
+
+/* GLASS CARD */
+.card {
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 42px 30px;
+  border: 1px solid #ffffff30;
+  border-radius: 24px;
+  background: #ffffff12;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 20px 80px #0005;
+  transition: .35s ease;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: #c4a6ff99;
+  box-shadow: 0 20px 80px #8050ff25;
+}
+
+h2 {
+  font-size: 27px;
+  margin-bottom: 15px;
+  color: #f2eaff;
+}
+
+/* BUTTON */
+a {
+  display: inline-block;
+  margin-top: 23px;
+  padding: 15px 28px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: white;
+  font-weight: 700;
+  background: linear-gradient(100deg, #7848e8, #bd55d9);
+  box-shadow: 0 5px 30px #a855f755;
+  transition: .25s;
+}
+
+a:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 40px #bd55d999;
+}
+
+footer {
+  margin-top: 75px;
+  padding: 30px;
+  border-top: 1px solid #ffffff20;
+  color: #b4a6ca;
+  font-size: 13px;
+  background: #08081255;
+}
+
+@media(max-width: 600px) {
+  header { padding-top: 65px; }
+  .card { margin: 18px; }
+  .blob { filter: blur(65px); }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <div class="pet">🤖</div>
-    <h1>Tiny Pixel Pet</h1>
-    <p>A tiny pixel-art robot companion that walks, naps and keeps you company on every page..</p>
-  </header>
 
-  <section class="card">
-    <h2>About the Project</h2>
-    <p>
-      Welcome to Tiny Pixel Pet! This is my project,
-      built with code and creativity. Explore the
-      repository to see how it works.
-    </p>
-    <a href="https://github.com/foxman154412345/Tiny-pixel-pet-website-">
-      View Source Code
-    </a>
-  </section>
+<div class="background">
+  <div class="blob one"></div>
+  <div class="blob two"></div>
+  <div class="blob three"></div>
+  <div class="blob four"></div>
+</div>
 
-  <footer>
-    Made with ❤️ by Foxman aka yusuf abdullah 
-  </footer>
+<header>
+  <div class="pet">🤖</div>
+
+  <h1>Tiny Pixel Pet</h1>
+
+  <p>A little pixel companion for your digital world.</p>
+</header>
+
+<section class="card">
+  <h2>About the Project</h2>
+
+  <p>
+    Welcome to Tiny Pixel Pet! This is my project,
+    built with code and creativity. Explore the
+    repository to see how it works.
+  </p>
+
+  <a href="https://github.com/foxman154412345/Tiny-pixel-pet-website-">
+    View Source Code
+  </a>
+</section>
+
+<footer>
+  Made with ❤️ by Foxman
+</footer>
+
 </body>
 </html>
 
